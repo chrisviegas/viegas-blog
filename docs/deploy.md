@@ -18,7 +18,9 @@ The commands below use the Vercel CLI. Run `npx vercel login` once first.
    npx vercel env run -e production --project viegas-blog -- pnpm db:migrate
    ```
 
-3. Push to `main`. Once the repository is connected to both projects, Vercel builds them on every push.
+3. Push to `main`. Vercel builds both projects and puts them online in about a minute. If a build fails, the version that is online stays.
+
+Other branches are not deployed, because the database settings exist only for Production. The rule is in each `vercel.json`.
 
 Publishing a post doesn't need any of this.
 
