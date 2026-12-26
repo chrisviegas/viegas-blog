@@ -4,12 +4,11 @@ import Link from 'next/link'
 import { useState, useTransition, type FormEvent } from 'react'
 import { MAX_ABOUT, MAX_NAME } from '@viegas/core/limits'
 import type { Project } from '@viegas/core/projects'
+import { failureOf } from '../../../lib/failure'
 import { ImageError, uploadImage } from '../../../lib/image'
 import { deleteProject, saveProject } from '../actions'
 import { ImageBox } from './image-box'
 import '../projects.css'
-
-const FAILED = "That didn't work. Try again."
 
 /** Rethrows what Next.js throws to change the page. Anything else is a real failure. */
 const isRedirect = (error: unknown) => error instanceof Error && 'digest' in error && String(error.digest).startsWith('NEXT_REDIRECT')
@@ -42,7 +41,7 @@ export function ProjectForm({ project, isNew = false }: { project: Project; isNe
         if (result) setError(result.error)
       } catch (problem) {
         if (isRedirect(problem)) throw problem
-        setError(FAILED)
+        setError(failureOf(problem))
       }
     })
   }

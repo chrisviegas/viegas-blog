@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react'
 import type { State } from '@viegas/core/posts'
 import { ThemePicker } from '@viegas/core/theme-picker'
 import { Section } from '@viegas/core/ui'
+import { failureOf } from '../lib/failure'
 import { forget } from '../lib/known'
 import { DELAYED } from '../lib/results'
 import { deletePost, undoDelete, unpublishPost } from './actions'
@@ -26,8 +27,6 @@ type Notice = {
   text: string
   undoId?: string
 }
-
-const FAILED = "That didn't work. Try again."
 
 const formatViews = (count: number) => `${count} ${count === 1 ? 'view' : 'views'}`
 
@@ -73,8 +72,8 @@ export function Posts({ drafts, published }: { drafts: PostRow[]; published: Pos
       const { refreshed } = await unpublishPost(post.id)
       forget(post.id)
       show(withRefresh(`"${post.title}" is off the blog.`, refreshed))
-    } catch {
-      show(FAILED)
+    } catch (error) {
+      show(failureOf(error))
     } finally {
       setRowBusy(post.id, false)
     }
@@ -88,8 +87,8 @@ export function Posts({ drafts, published }: { drafts: PostRow[]; published: Pos
       const { refreshed } = await deletePost(post.id)
       forget(post.id)
       show(withRefresh(`Deleted "${post.title}".`, refreshed), post.id)
-    } catch {
-      show(FAILED)
+    } catch (error) {
+      show(failureOf(error))
     } finally {
       setRowBusy(post.id, false)
     }
@@ -102,8 +101,8 @@ export function Posts({ drafts, published }: { drafts: PostRow[]; published: Pos
       forget(id)
       if (refreshed) setNotice(null)
       else show(DELAYED)
-    } catch {
-      show(FAILED)
+    } catch (error) {
+      show(failureOf(error))
     } finally {
       setUndoing(false)
     }

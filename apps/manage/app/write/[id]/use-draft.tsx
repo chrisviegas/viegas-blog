@@ -3,6 +3,7 @@
 import { useRouter } from 'next/navigation'
 import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react'
 import { DraftSaver, unsavedCopy, type Saved, type SaveState, type Store } from '../../../lib/draft'
+import { failureOf } from '../../../lib/failure'
 import { newest, remember, type Known } from '../../../lib/known'
 import { publishPost } from '../../actions'
 
@@ -134,8 +135,8 @@ export function useDraft(given: DraftProps, open: (text: string) => () => void) 
       setHasVersions(true)
       remember(id, props, { published: sent, publishedAt: date, link: link.href, hasVersions: true })
       if (!result.refreshed) setMessage('Published. The blog did not answer, so it may take up to an hour to show.')
-    } catch {
-      setMessage("It wasn't published. Try again.")
+    } catch (error) {
+      setMessage(failureOf(error, "It wasn't published. Try again."))
     } finally {
       setPublishing(false)
     }

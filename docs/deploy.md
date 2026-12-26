@@ -46,6 +46,7 @@ Set them for Production only. A preview deploy with these values would read and 
 | `BLOG_URL` | yes | yes | The public address, with no slash at the end. |
 | `MANAGE_CODE` | no | yes | The access code. Use a long one, the app is on a public address. |
 | `BLOB_READ_WRITE_TOKEN` | no | yes | Set by the Blob store. |
+| `NEXT_SERVER_ACTIONS_ENCRYPTION_KEY` | no | yes | From `openssl rand -base64 32`. Keeps pages that are already open working after a deploy. |
 
 A new value takes effect on the next deploy.
 
@@ -82,5 +83,6 @@ A new value takes effect on the next deploy.
 | --- | --- |
 | The blog build fails with a database error | The migrations didn't run, or `DATABASE_URL` is missing. |
 | A post is published but the blog shows the old text | `BLOG_URL` or `SHARED_SECRET` differs between the projects. The page updates within an hour anyway. |
+| "This app was updated while the page was open" | An action changed in the deploy. Reload the page. The text is already saved. |
 | Images don't upload | The Blob store isn't connected to `viegas-manage`. |
 | The right code is refused | More than 10 wrong tries in the last minute. Wait a minute. |
