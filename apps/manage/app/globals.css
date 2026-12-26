@@ -1,0 +1,70 @@
+@import '@viegas/core/styles.css';
+
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  height: calc(92px + env(safe-area-inset-top));
+  padding: env(safe-area-inset-top) 40px 0;
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 24px;
+}
+.bar a, .bar button:not(.pill) { color: inherit; text-decoration: none; }
+.bar a:not(.pill), .bar button:not(.pill) { padding: 8px 0; }
+.bar button:not(.pill):active { opacity: 0.6; }
+.bar-end { display: flex; align-items: center; gap: 26px; margin-left: auto; }
+.bar .theme { font-size: inherit; }
+.bar .theme button[aria-pressed='true'] { color: var(--strong); }
+.bar + .column { padding-top: 36px; }
+
+.pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  padding: 0 18px;
+  border-radius: 18px;
+  background: var(--strong);
+  color: var(--bg);
+  font-size: 15px;
+  line-height: 24px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 160ms var(--ease-out);
+}
+.pill::after { content: ''; position: absolute; inset: -4px 0; }
+.pill:active:not(:disabled) { transform: scale(0.97); opacity: 1; }
+.bar .pill { color: var(--bg); }
+.pill:disabled { background: none; box-shadow: inset 0 0 0 1px var(--line); color: var(--muted); cursor: default; }
+.bar .pill:disabled { color: var(--muted); }
+
+@media (hover: hover) and (pointer: fine) {
+  .bar a:not(.pill):hover, .bar button:not(.pill):hover { color: var(--strong); }
+  .pill:not(:disabled):hover { opacity: 0.85; }
+}
+
+@media (max-width: 640px) {
+  .bar { gap: 20px; height: calc(76px + env(safe-area-inset-top)); padding: env(safe-area-inset-top) 24px 0; }
+  .bar-end { gap: 20px; }
+  .bar + .column { padding-top: 28px; }
+  .bar-end:has(.theme[data-open='true']) > a:not(.pill) { display: none; }
+}
+
+.toast { position: fixed; inset: auto 0 calc(24px + env(safe-area-inset-bottom)); z-index: 20; display: flex; justify-content: center; padding: 0 var(--margin); pointer-events: none; }
+.toast > * { pointer-events: auto; padding: 8px 18px; border-radius: 20px; background: var(--strong); color: var(--bg); font-size: 15px; line-height: 24px; }
+.toast > * {
+  transition: opacity 250ms var(--ease-out), transform 250ms var(--ease-out);
+  @starting-style { opacity: 0; transform: translateY(8px); }
+}
+.toast button { margin-left: 14px; color: inherit; font-weight: 500; text-decoration: underline; text-underline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  .pill { transition: none; }
+  .toast > * { transition-property: opacity; }
+}

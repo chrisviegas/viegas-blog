@@ -1,0 +1,20 @@
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: blog
+      POSTGRES_PASSWORD: blog
+      POSTGRES_DB: blog
+    ports:
+      - 127.0.0.1:5433:5432
+    volumes:
+      - db:/var/lib/postgresql
+    healthcheck:
+      test: pg_isready -U blog
+      interval: 30s
+      timeout: 3s
+      start_period: 30s
+      start_interval: 1s
+
+volumes:
+  db:

@@ -1,0 +1,260 @@
+.post-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.post-row::before {
+  content: '';
+  position: absolute;
+  inset: -1px -16px;
+  border-radius: 10px;
+  background: transparent;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.post-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.post-row .row-title {
+  padding-right: 0;
+}
+
+.post-meta {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.post-meta .row-date {
+  position: static;
+  line-height: 28px;
+}
+
+.post-sub {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.post-controls {
+  position: absolute;
+  top: 7px;
+  right: -8px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  padding-left: 16px;
+  background: var(--hover);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.post-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.post-actions a,
+.post-actions button,
+.post-more {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  min-width: 40px;
+  padding: 0 8px;
+  color: var(--text);
+  font-size: 14px;
+  line-height: 24px;
+  text-decoration: none;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.post-actions button:active:not(:disabled),
+.post-more:active:not(:disabled) {
+  opacity: 0.6;
+}
+
+.post-actions button:disabled,
+.post-more:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.post-more {
+  display: none;
+  color: var(--muted);
+}
+
+@media (hover: hover) {
+  .post-row:focus-within {
+    z-index: 1;
+  }
+
+  .post-row:focus-within::before {
+    background: var(--hover);
+  }
+
+  .post-row:has(.post-controls):focus-within .post-meta {
+    visibility: hidden;
+  }
+
+  .post-row:focus-within .post-controls {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .post-row .row-link:hover .row-title {
+    text-decoration: none;
+  }
+
+  .post-row:hover {
+    z-index: 1;
+  }
+
+  .post-row:hover::before {
+    background: var(--hover);
+  }
+
+  .post-row:has(.post-controls):hover .post-meta {
+    visibility: hidden;
+  }
+
+  .post-row:hover .post-controls {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .post-actions a:hover,
+  .post-actions button:not(:disabled):hover,
+  .post-more:not(:disabled):hover {
+    color: var(--strong);
+  }
+}
+
+@media (hover: none) {
+  .post-controls {
+    position: relative;
+    top: auto;
+    right: auto;
+    flex-shrink: 0;
+    margin: -6px -8px -6px 0;
+    padding-left: 0;
+    background: transparent;
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .post-actions {
+    display: none;
+    position: absolute;
+    top: 0;
+    right: 100%;
+    gap: 2px;
+    padding-left: 12px;
+    background: var(--hover);
+  }
+
+  .post-more {
+    display: inline-flex;
+  }
+
+  .post-row[data-open='true'] {
+    z-index: 1;
+  }
+
+  .post-row[data-open='true']::before {
+    background: var(--hover);
+  }
+
+  .post-row[data-open='true'] .post-meta {
+    visibility: hidden;
+  }
+
+  .post-row[data-open='true'] .post-actions {
+    display: flex;
+  }
+
+  .post-row[data-open='true'] .post-more {
+    color: var(--strong);
+  }
+}
+
+@media (hover: none) and (max-width: 640px) {
+  .post-row {
+    flex-wrap: wrap;
+    row-gap: 4px;
+  }
+
+  .post-main {
+    order: 1;
+  }
+
+  .post-meta {
+    order: 2;
+  }
+
+  .post-controls {
+    display: contents;
+  }
+
+  .post-more {
+    order: 3;
+    position: relative;
+    z-index: 2;
+    flex-shrink: 0;
+    margin: -6px -8px -6px 0;
+  }
+
+  .post-actions {
+    order: 4;
+    position: relative;
+    top: auto;
+    right: auto;
+    z-index: 2;
+    flex-basis: 100%;
+    justify-content: flex-end;
+    gap: 8px;
+    margin: 2px -8px -6px 0;
+    padding-left: 0;
+    background: transparent;
+  }
+}
+
+.toast .toast-undo {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 8px 4px;
+  margin: -8px -4px -8px 14px;
+}
+
+.toast .toast-undo:active:not(:disabled) {
+  opacity: 0.6;
+}
+
+.toast .toast-undo:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+@media (max-width: 640px) {
+  .post-row {
+    column-gap: 12px;
+  }
+}

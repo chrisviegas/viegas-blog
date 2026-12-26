@@ -1,0 +1,33 @@
+.versions-empty {
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+.version-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.version-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.version-row .row-title {
+  padding-right: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.version-badge {
+  position: static;
+  flex-shrink: 0;
+  line-height: 28px;
+  white-space: nowrap;
+}
+
+.version-note {
+  margin-bottom: 40px;
+  text-wrap: pretty;
+}

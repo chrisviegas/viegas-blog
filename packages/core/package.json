@@ -1,0 +1,48 @@
+{
+  "name": "@viegas/core",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./db": "./src/db.ts",
+    "./schema": "./src/schema.ts",
+    "./posts": "./src/posts.ts",
+    "./projects": "./src/projects.ts",
+    "./code": "./src/code.ts",
+    "./limits": "./src/limits.ts",
+    "./markdown": "./src/markdown.ts",
+    "./login": "./src/login.ts",
+    "./visits": "./src/visits.ts",
+    "./dates": "./src/dates.ts",
+    "./theme": "./src/theme.ts",
+    "./theme-picker": "./src/theme-picker.tsx",
+    "./ui": "./src/ui.tsx",
+    "./styles.css": "./src/styles.css"
+  },
+  "scripts": {
+    "generate": "drizzle-kit generate",
+    "migrate": "node --env-file-if-exists=../../.env scripts/migrate.ts",
+    "seed": "node --env-file-if-exists=../../.env scripts/seed.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "drizzle-orm": "0.45.4",
+    "marked": "18.4.4",
+    "mermaid": "13.0.0",
+    "pg": "8.23.1",
+    "shiki": "4.8.2"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.4",
+    "@types/node": "26.6.12",
+    "@types/pg": "8.23.1",
+    "@types/react": "19.3.4",
+    "drizzle-kit": "0.31.11",
+    "react": "19.3.1",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
+  },
+  "peerDependencies": {
+    "react": "19.3.1"
+  }
+}
