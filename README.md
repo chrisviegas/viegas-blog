@@ -77,35 +77,9 @@ Run Next.js route type generation and TypeScript checks across the workspace:
 pnpm typecheck
 ```
 
-## How publishing works
+## Docs
 
-Every post keeps a `draft` column and a `published` column in Postgres. While you write in `apps/manage`, changes are autosaved to `draft` only, so readers never see unfinished work. When you click Publish or Update, the app writes the text to `published`, saves a copy in `versions`, and sends a signed `POST /api/refresh` request to `apps/blog`. The blog calls `revalidatePath('/', 'layout')` so the next request regenerates the cached home page, post pages, and RSS feed from Postgres. Each draft has a revision number. When two screens edit the same post, the text that gets replaced goes to `versions`, so nothing is lost. If the refresh call fails, cached pages still refresh automatically after one hour.
-
-The words of the home page are in `apps/blog/app/page.tsx` and `apps/blog/app/contact.tsx`. Its projects are in the `projects` table and are added, changed and ordered on the Projects screen of the management app. Saving a project puts it on the blog right away.
-
-Both apps follow the light or dark setting of the device. Someone who picks a theme keeps it in their browser.
-
-## Markdown support
-
-Posts start with a `# Title` line and support GitHub Flavored Markdown: headings (`h2`–`h4` with automatic anchor IDs), paragraphs, lists, task lists, tables with column alignment, blockquotes, links, reference links, horizontal rules, inline code, and syntax-highlighted fenced code blocks (rendered on the server with Shiki).
-
-Posts also support footnotes (`[^1]` and `[^1]: ...`), quiet callouts (`> [!NOTE]`, `TIP`, `IMPORTANT`, `WARNING`, `CAUTION`), image captions (`![alt](url "caption")` alone in a paragraph), safe inline HTML (`<details>`, `<summary>`, `<kbd>`, `<mark>`, `<sub>`, `<sup>`, `<del>`, `<abbr>`, `<dl>`, sized `<img>`, tables), and Mermaid diagrams in ```` ```mermaid ```` blocks.
-
-## Deploy on Vercel
-
-Deploy the repository as two Vercel projects backed by one Neon Postgres database and one Vercel Blob store.
-
-1. Create a Neon Postgres database and copy its pooled connection string.
-2. Run the migrations against Neon before the first build, because the build reads the database. Do the same before each deploy that adds a migration:
-
-   ```sh
-   DATABASE_URL="postgres://..." pnpm db:migrate
-   ```
-
-3. In Vercel, create the first project from this repository and set its Root Directory to `apps/blog`.
-4. Add these environment variables to the `apps/blog` project: `DATABASE_URL` (Neon pooled URL), `SHARED_SECRET`, and `BLOG_URL` (the public blog URL, with no trailing slash).
-5. Deploy `apps/blog`. The build reads the migrated database to prerender the home page, posts, and RSS feed.
-6. In Vercel, create a second project from the same repository and set its Root Directory to `apps/manage`.
-7. Attach a Vercel Blob store to the `apps/manage` project (this sets `BLOB_READ_WRITE_TOKEN`).
-8. Add the remaining environment variables to `apps/manage`: `DATABASE_URL` (same Neon pooled URL), `MANAGE_CODE` (at least 8 characters), `SHARED_SECRET` (exact same value as in `apps/blog`), and `BLOG_URL` (same public blog URL).
-9. Deploy `apps/manage`. Open it, enter `MANAGE_CODE`, and publish from there.
+- [Architecture](docs/architecture.md): how the two apps work together, publishing, access and visits.
+- [Database](docs/database.md): the tables, the trash and how to add a migration.
+- [Writing](docs/writing.md): supported Markdown, editor keys, images and versions.
+- [Deploy](docs/deploy.md): Vercel, Neon, variables, rollback and common problems.
