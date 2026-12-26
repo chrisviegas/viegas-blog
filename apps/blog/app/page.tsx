@@ -25,7 +25,6 @@ export default async function Page() {
       <h1 className="name">{NAME}</h1>
       <div className="intro words">
         <p><em>I make software I use myself.</em> Right now that&apos;s Pila for my money and weld for Neovim.</p>
-        <p>I write here about what worked and what I had to redo.</p>
       </div>
 
       {posts.length > 0 && (
