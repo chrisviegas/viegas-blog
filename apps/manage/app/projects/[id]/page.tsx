@@ -14,10 +14,10 @@ export default async function Page({ params }: PageProps<'/projects/[id]'>) {
   await requireSession()
   const { id } = await params
   if (id === 'new') {
-    return <ProjectForm isNew project={{ id: randomUUID(), name: '', about: '', link: null, image: null }} />
+    return <ProjectForm isNew project={{ id: randomUUID(), name: '', about: '', link: null, repo: null, image: null }} />
   }
   const project = UUID.test(id) ? await getProject(getDb(), id) : null
   if (!project || project.deleted) notFound()
-  const { name, about, link, image } = project
-  return <ProjectForm key={id} project={{ id, name, about, link, image }} />
+  const { name, about, link, repo, image } = project
+  return <ProjectForm key={id} project={{ id, name, about, link, repo, image }} />
 }

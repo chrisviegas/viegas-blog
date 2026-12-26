@@ -50,6 +50,6 @@ Every publish keeps a copy. The Versions screen shows them, and restoring one pu
 
 ## Projects
 
-The Projects screen adds, edits, orders and deletes the projects on the home page. Each one has a name of up to 80 characters, a description of up to 300, and an optional link and image. Changes show up on the blog right away.
+The Projects screen adds, edits, orders and deletes the projects on the home page. Each one has a name of up to 80 characters, a description of up to 300, and an optional website, repo and image. The name links to the website, and the repo shows as a "Code" link. The image can be pasted or dropped anywhere on the page. Changes show up on the blog right away.
 
 The rest of the home page is in `apps/blog/app/page.tsx` and `apps/blog/app/contact.tsx`.

@@ -40,7 +40,10 @@ export const projects = pgTable('projects', {
   id: uuid().primaryKey(),
   name: text().notNull(),
   about: text().notNull().default(''),
+  /** The website. The name on the home page links to it. */
   link: text(),
+  /** Where the code is. */
+  repo: text(),
   /** Address of an image in `images`. */
   image: text(),
   /** Smaller numbers come first. */

@@ -9,11 +9,12 @@ export const revalidate = 3600
 /** Posts on the page before "See more". */
 const FIRST_POSTS = 6
 
-const ProjectItem = ({ name, about, link, image }: Project) => (
+const ProjectItem = ({ name, about, link, repo, image }: Project) => (
   <li>
     {image && <img src={image} alt="" loading="lazy" decoding="async" />}
     <span className="project-name">{link ? <a href={link}>{name}</a> : name}</span>
     {about && <p>{about}</p>}
+    {repo && <p className="project-code"><a href={repo} aria-label={`Code of ${name}`}>Code</a></p>}
   </li>
 )
 

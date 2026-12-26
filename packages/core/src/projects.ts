@@ -3,7 +3,7 @@ import type { Db } from './db.ts'
 import { MAX_ABOUT, MAX_NAME } from './limits.ts'
 import { images, projects } from './schema.ts'
 
-export type Project = Pick<typeof projects.$inferSelect, 'id' | 'name' | 'about' | 'link' | 'image'>
+export type Project = Pick<typeof projects.$inferSelect, 'id' | 'name' | 'about' | 'link' | 'repo' | 'image'>
 
 /** Raised when a project cannot be saved as it is. The message is meant for the writer. */
 export class ProjectError extends Error {}
@@ -13,6 +13,7 @@ const columns = {
   name: projects.name,
   about: projects.about,
   link: projects.link,
+  repo: projects.repo,
   image: projects.image,
 }
 
@@ -25,18 +26,18 @@ export async function listProjects(db: Db): Promise<Project[]> {
 export async function getProject(db: Db, id: string): Promise<(Project & { deleted: boolean }) | null> {
   const [row] = await db.select().from(projects).where(eq(projects.id, id))
   if (!row) return null
-  const { name, about, link, image } = row
-  return { id, name, about, link, image, deleted: row.deletedAt !== null }
+  const { name, about, link, repo, image } = row
+  return { id, name, about, link, repo, image, deleted: row.deletedAt !== null }
 }
 
 /** `github.com/me` becomes `https://github.com/me`. An empty text means no link. */
-export function readLink(text: string): string | null {
+export function readLink(text: string, what = 'link'): string | null {
   const typed = text.trim()
   if (!typed) return null
   const link = /^[a-z][a-z\d+.-]*:/i.test(typed) ? typed : `https://${typed}`
   const url = URL.canParse(link) ? new URL(link) : null
   if (!url || !/^https?:$/.test(url.protocol) || !url.hostname.includes('.')) {
-    throw new ProjectError("That link doesn't work. It should look like https://example.com.")
+    throw new ProjectError(`That ${what} doesn't work. It should look like https://example.com.`)
   }
   return link
 }
@@ -47,14 +48,15 @@ export async function saveProject(db: Db, given: Project): Promise<void> {
   const about = given.about.trim().replace(/\s+/g, ' ')
   if (!name) throw new ProjectError('Add a name first.')
   if (name.length > MAX_NAME || about.length > MAX_ABOUT) throw new ProjectError('This text is too long.')
-  const link = readLink(given.link ?? '')
+  const link = readLink(given.link ?? '', 'website link')
+  const repo = readLink(given.repo ?? '', 'repo link')
   await db.transaction(async (tx) => {
     if (given.image) {
       const [known] = await tx.select({ id: images.id }).from(images).where(eq(images.url, given.image)).limit(1)
       if (!known) throw new ProjectError('The image is gone. Add it again.')
     }
     const [last] = await tx.select({ position: max(projects.position) }).from(projects)
-    const fields = { name, about, link, image: given.image, deletedAt: null }
+    const fields = { name, about, link, repo, image: given.image, deletedAt: null }
     await tx.insert(projects).values({ id: given.id, position: (last?.position ?? 0) + 1, ...fields })
       .onConflictDoUpdate({ target: projects.id, set: fields })
   })

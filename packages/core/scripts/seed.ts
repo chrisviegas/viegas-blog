@@ -60,7 +60,7 @@ for (const [name, about] of [
   ['weld', 'My Neovim setup, in one plugin.'],
   ['This blog', 'Still being built.'],
 ] as const) {
-  await saveProject(db, { id: randomUUID(), name, about, link: null, image: null })
+  await saveProject(db, { id: randomUUID(), name, about, link: null, repo: null, image: null })
 }
 console.log(`Added ${samples.length} sample posts, one draft and three projects.`)
 process.exit()

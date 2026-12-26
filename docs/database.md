@@ -35,6 +35,7 @@ erDiagram
     text name
     text about
     text link
+    text repo
     text image
     int position
     timestamptz deleted_at
@@ -68,7 +69,7 @@ erDiagram
 | `posts` | Every post, with its draft and its public text. `published` is null when readers can't see it. |
 | `versions` | One text for each publish, plus drafts that were replaced. |
 | `images` | The address and size of each uploaded file. `post_id` is null for a project image. |
-| `projects` | The projects on the home page. Smaller `position` values come first. |
+| `projects` | The projects on the home page. `link` is the website and `repo` is the code. Smaller `position` values come first. |
 | `views` | One row for each page a reader opened. |
 | `actions` | What the reader clicked or copied on that page. |
 | `login_failures` | Tries of the access code that failed. |

@@ -6,15 +6,15 @@ import { testDb } from './db.ts'
 
 const db = testDb()
 const later = new Date(Date.now() + 31 * 86_400_000)
-const project = (name: string, more = {}) => ({ id: randomUUID(), name, about: '', link: null, image: null, ...more })
+const project = (name: string, more = {}) => ({ id: randomUUID(), name, about: '', link: null, repo: null, image: null, ...more })
 const names = async () => (await core.listProjects(db)).map(({ name }) => name)
 const upload = (url: string) => addImage(db, { postId: null, url, width: 1, height: 1, bytes: 1 })
 
 test('a new project goes last, and saving it again changes it in place', async () => {
-  const one = project(' One ', { about: 'First\n thing. ', link: 'one.dev' })
+  const one = project(' One ', { about: 'First\n thing. ', link: 'one.dev', repo: 'github.com/me/one' })
   await core.saveProject(db, one)
   await core.saveProject(db, project('Two'))
-  expect((await core.listProjects(db))[0]).toEqual({ ...one, name: 'One', about: 'First thing.', link: 'https://one.dev' })
+  expect((await core.listProjects(db))[0]).toEqual({ ...one, name: 'One', about: 'First thing.', link: 'https://one.dev', repo: 'https://github.com/me/one' })
   await core.saveProject(db, { ...one, name: 'Uno' })
   expect(await names()).toEqual(['Uno', 'Two'])
 })
@@ -42,6 +42,8 @@ test('a deleted project can come back to its place', async () => {
 test('a project needs a name, a real link and an uploaded image', async () => {
   await expect(core.saveProject(db, project(' '))).rejects.toThrow(core.ProjectError)
   await expect(core.saveProject(db, project('One', { image: '/other.webp' }))).rejects.toThrow(core.ProjectError)
+  await expect(core.saveProject(db, project('One', { link: 'word' }))).rejects.toThrow('website link')
+  await expect(core.saveProject(db, project('One', { repo: 'word' }))).rejects.toThrow('repo link')
   for (const link of ['javascript:alert(1)', 'not a link', 'word', 'https://']) {
     expect(() => core.readLink(link), link).toThrow(core.ProjectError)
   }

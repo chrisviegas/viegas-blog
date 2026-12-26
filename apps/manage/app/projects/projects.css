@@ -12,15 +12,34 @@
 .field input { display: block; width: 100%; min-height: 40px; margin-top: 4px; padding: 6px 0; border-bottom: 1px solid var(--line); color: var(--strong); }
 .field input[hidden] { display: none; }
 .field input:focus { outline: none; border-radius: 0; border-bottom-color: var(--strong); }
-.field img { display: block; width: 192px; aspect-ratio: 3 / 2; margin-top: 12px; border-radius: 8px; object-fit: cover; }
-.field .hint { display: none; color: var(--muted); }
+.image-box {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  max-width: 384px;
+  aspect-ratio: 3 / 2;
+  margin-top: 12px;
+  overflow: hidden;
+  border: 1px dashed var(--underline);
+  border-radius: 8px;
+  color: var(--muted);
+  cursor: pointer;
+}
+.image-box:disabled { cursor: default; }
+.image-box:has(img) { border-color: transparent; }
+.image-box img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.image-box-text { position: relative; display: grid; padding: 0 16px; font-size: 15px; line-height: 24px; }
+.image-box-text span:first-child { color: var(--strong); }
+.image-box:has(img) .image-box-text { display: grid; place-content: center; width: 100%; height: 100%; background: color-mix(in srgb, var(--bg) 80%, transparent); }
+.image-box[data-dragging='true'] { border: 1px solid var(--strong); background: var(--hover); color: var(--strong); }
 .field-actions { display: flex; align-items: center; gap: 20px; margin-top: 4px; }
 .field-actions button { min-height: 40px; }
 .field-actions button:active { opacity: 0.6; }
 .field-actions button:disabled { color: var(--muted); cursor: default; }
 
 @media (hover: hover) and (pointer: fine) {
-  .field .hint { display: inline; }
+  .image-box:not(:disabled, :has(img)):hover { border-color: var(--strong); }
   .project-row button:hover { color: var(--strong); }
   .field-actions button:not(:disabled):hover { color: var(--muted); }
 }

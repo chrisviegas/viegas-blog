@@ -1,11 +1,12 @@
 'use client'
 
 import Link from 'next/link'
-import { useRef, useState, useTransition, type FormEvent } from 'react'
+import { useState, useTransition, type FormEvent } from 'react'
 import { MAX_ABOUT, MAX_NAME } from '@viegas/core/limits'
 import type { Project } from '@viegas/core/projects'
 import { ImageError, uploadImage } from '../../../lib/image'
 import { deleteProject, saveProject } from '../actions'
+import { ImageBox } from './image-box'
 import '../projects.css'
 
 const FAILED = "That didn't work. Try again."
@@ -19,10 +20,9 @@ export function ProjectForm({ project, isNew = false }: { project: Project; isNe
   const [uploading, setUploading] = useState(false)
   const [error, setError] = useState('')
   const [pending, start] = useTransition()
-  const picker = useRef<HTMLInputElement>(null)
 
-  const addImage = async (file: File | undefined) => {
-    if (!file || uploading) return
+  const addImage = async (file: File) => {
+    if (uploading) return
     setError('')
     setUploading(true)
     try {
@@ -52,27 +52,11 @@ export function ProjectForm({ project, isNew = false }: { project: Project; isNe
     if (pending || uploading) return
     const data = new FormData(event.currentTarget)
     const field = (name: string) => String(data.get(name) ?? '')
-    run(() => saveProject({ id: given.id, name: field('name'), about: field('about'), link: field('link'), image }))
+    run(() => saveProject({ id: given.id, name: field('name'), about: field('about'), link: field('link'), repo: field('repo'), image }))
   }
 
   return (
-    <form
-      className="project-form"
-      onSubmit={save}
-      onPaste={(event) => {
-        const [file] = event.clipboardData.files
-        if (!file) return
-        event.preventDefault()
-        void addImage(file)
-      }}
-      onDragOver={(event) => event.preventDefault()}
-      onDrop={(event) => {
-        const [file] = event.dataTransfer.files
-        if (!file) return
-        event.preventDefault()
-        void addImage(file)
-      }}
-    >
+    <form className="project-form" onSubmit={save}>
       <header className="bar">
         <Link href="/projects">Projects</Link>
         <div className="bar-end">
@@ -93,30 +77,14 @@ export function ProjectForm({ project, isNew = false }: { project: Project; isNe
           <input name="about" defaultValue={given.about} maxLength={MAX_ABOUT} autoComplete="off" />
         </label>
         <label className="field">
-          <span className="label">Link (optional)</span>
+          <span className="label">Website (optional)</span>
           <input name="link" defaultValue={given.link ?? ''} inputMode="url" autoCapitalize="none" autoCorrect="off" spellCheck={false} autoComplete="off" />
         </label>
-        <div className="field">
-          <span className="label">Image (optional)</span>
-          {image && <img src={image} alt="" />}
-          <div className="field-actions">
-            <button type="button" disabled={uploading} onClick={() => picker.current?.click()}>
-              {uploading ? 'Adding…' : image ? 'Change' : 'Choose an image'}
-            </button>
-            {!image && !uploading && <span className="hint">or paste it, or drop it here</span>}
-            {image && !uploading && <button type="button" onClick={() => setImage(null)}>Remove</button>}
-          </div>
-          <input
-            ref={picker}
-            type="file"
-            accept="image/*"
-            hidden
-            onChange={(event) => {
-              void addImage(event.target.files?.[0])
-              event.target.value = ''
-            }}
-          />
-        </div>
+        <label className="field">
+          <span className="label">Repo (optional)</span>
+          <input name="repo" defaultValue={given.repo ?? ''} inputMode="url" autoCapitalize="none" autoCorrect="off" spellCheck={false} autoComplete="off" />
+        </label>
+        <ImageBox image={image} uploading={uploading} onFile={addImage} onRemove={() => setImage(null)} onError={setError} />
       </main>
       <div className="toast" role="alert">{error && <p key={error}>{error}</p>}</div>
     </form>

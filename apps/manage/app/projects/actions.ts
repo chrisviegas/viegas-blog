@@ -35,11 +35,11 @@ async function finish(query = ''): Promise<never> {
 
 export async function saveProject(given: Project): Promise<{ error: string }> {
   await check(given.id)
-  const { id, name, about, link, image } = given
+  const { id, name, about, link, repo, image } = given
   if (typeof name !== 'string' || typeof about !== 'string') throw new Error('Invalid project.')
-  if ([link, image].some((value) => value !== null && typeof value !== 'string')) throw new Error('Invalid project.')
+  if ([link, repo, image].some((value) => value !== null && typeof value !== 'string')) throw new Error('Invalid project.')
   try {
-    await save(getDb(), { id, name, about, link, image })
+    await save(getDb(), { id, name, about, link, repo, image })
   } catch (error) {
     if (error instanceof ProjectError) return { error: error.message }
     throw error
