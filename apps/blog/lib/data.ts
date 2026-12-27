@@ -4,6 +4,7 @@ import { getPublished, listPublished } from '@viegas/core/posts'
 import { listProjects } from '@viegas/core/projects'
 
 export const NAME = 'Christian Viegas'
+export const BIO = 'AI Engineer doing stuff.'
 
 /** Public posts, read once per page. */
 export const readPosts = cache(() => listPublished(getDb()))

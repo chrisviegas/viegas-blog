@@ -1,6 +1,6 @@
 import type { Project } from '@viegas/core/projects'
 import { PostList, Section } from '@viegas/core/ui'
-import { NAME, readPosts, readProjects } from '../lib/data'
+import { BIO, NAME, readPosts, readProjects } from '../lib/data'
 import { Contact } from './contact'
 
 export const dynamic = 'force-static'
@@ -24,7 +24,7 @@ export default async function Page() {
     <main className="column">
       <h1 className="name">{NAME}</h1>
       <div className="intro words">
-        <p><em>AI Engineer doing stuff.</em></p>
+        <p><em>{BIO}</em></p>
       </div>
 
       {posts.length > 0 && (

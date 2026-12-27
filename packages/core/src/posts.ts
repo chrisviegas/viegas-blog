@@ -4,7 +4,7 @@ import { readingMinutes, renderPost, summaryOf, titleOf } from './markdown.ts'
 import { images, posts, projects, versions } from './schema.ts'
 import { slugify } from './slug.ts'
 
-const RESERVED = new Set(['rss', 'api', 'new', 'write', 'enter', 'uploads', 'visits'])
+const RESERVED = new Set(['rss', 'opengraph-image', 'api', 'new', 'write', 'enter', 'uploads', 'visits'])
 const TRASH_DAYS = 30
 
 export type Post = typeof posts.$inferSelect
