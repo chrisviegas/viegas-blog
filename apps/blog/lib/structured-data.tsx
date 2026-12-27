@@ -1,6 +1,6 @@
-import { blogUrl, GITHUB, NAME } from './data'
+import { blogUrl, GITHUB, LINKEDIN, NAME, X } from './data'
 
-const person = { '@type': 'Person', name: NAME, url: blogUrl, sameAs: [GITHUB] }
+const person = { '@type': 'Person', name: NAME, url: blogUrl, sameAs: [GITHUB, X, LINKEDIN] }
 
 /** Tells search engines that the home page is the blog of this person. */
 export const siteData = () => ({ '@type': 'WebSite', name: NAME, url: blogUrl, author: person })
