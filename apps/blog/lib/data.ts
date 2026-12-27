@@ -5,6 +5,7 @@ import { listProjects } from '@viegas/core/projects'
 
 export const NAME = 'Christian Viegas'
 export const BIO = 'AI Engineer doing stuff.'
+export const GITHUB = 'https://github.com/chrisviegas'
 
 /** Public posts, read once per page. */
 export const readPosts = cache(() => listPublished(getDb()))

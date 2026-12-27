@@ -1,6 +1,7 @@
 import type { Project } from '@viegas/core/projects'
 import { PostList, Section } from '@viegas/core/ui'
 import { BIO, NAME, readPosts, readProjects } from '../lib/data'
+import { siteData, StructuredData } from '../lib/structured-data'
 import { Contact } from './contact'
 
 export const dynamic = 'force-static'
@@ -22,6 +23,7 @@ export default async function Page() {
   const [posts, projects] = await Promise.all([readPosts(), readProjects()])
   return (
     <main className="column">
+      <StructuredData data={siteData()} />
       <h1 className="name">{NAME}</h1>
       <div className="intro words">
         <p><em>{BIO}</em></p>
