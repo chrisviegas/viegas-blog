@@ -45,9 +45,6 @@ export default async function Page() {
         </Section>
       )}
 
-      <Section title="Now">
-        <p className="words">Writing the first posts for this blog, on <em>a Linux I don&apos;t have to configure.</em></p>
-      </Section>
       <Contact />
     </main>
   )
