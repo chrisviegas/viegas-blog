@@ -1,4 +1,4 @@
-import { and, desc, eq, inArray, isNotNull, isNull, lt, or, sql } from 'drizzle-orm'
+import { and, desc, eq, inArray, isNotNull, isNull, lt, max, or, sql } from 'drizzle-orm'
 import type { Db } from './db.ts'
 import { readingMinutes, renderPost, summaryOf, titleOf } from './markdown.ts'
 import { images, posts, projects, versions } from './schema.ts'
@@ -34,6 +34,14 @@ export async function listPublished(db: Db): Promise<Listed[]> {
     date: row.publishedAt!,
     minutes: readingMinutes(renderPost(row.published!).html),
   }))
+}
+
+/** The address of each public post, newest first, and when readers last got a new text of it. */
+export async function listAddresses(db: Db): Promise<{ slug: string; changed: Date }[]> {
+  const rows = await db.select({ slug: posts.slug, date: posts.publishedAt, changed: max(versions.createdAt) }).from(posts)
+    .leftJoin(versions, and(eq(versions.postId, posts.id), versions.wasPublic))
+    .where(isPublic).groupBy(posts.id).orderBy(desc(posts.publishedAt), posts.id)
+  return rows.map((row) => ({ slug: row.slug!, changed: row.changed ?? row.date! }))
 }
 
 /** The public text of one post. */

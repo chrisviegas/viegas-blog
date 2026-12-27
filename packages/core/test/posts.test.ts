@@ -48,6 +48,22 @@ test('unpublish hides the post and publishing again keeps its address and date',
   expect(await core.publish(db, id, '# Two')).toMatchObject({ slug: first.slug, date: first.date })
 })
 
+test('the list of addresses has only public posts and ignores drafts in its dates', async () => {
+  await core.publish(db, id, '# One')
+  await core.publish(db, id, '# One\n\nNew')
+  await db.update(versions).set({ createdAt: new Date('2026-01-01') }).where(eq(versions.text, '# One'))
+  await db.update(versions).set({ createdAt: new Date('2026-02-02') }).where(eq(versions.text, '# One\n\nNew'))
+  await core.saveDraft(db, id, '# One\n\nDraft')
+  await core.restoreVersion(db, id, (await core.listVersions(db, id)).at(-1)!.id)
+  await core.saveDraft(db, randomUUID(), '# Draft')
+  const [hidden, trashed] = [randomUUID(), randomUUID()]
+  await core.publish(db, hidden, '# Hidden')
+  await core.unpublish(db, hidden)
+  await core.publish(db, trashed, '# Trashed')
+  await core.remove(db, trashed)
+  expect(await core.listAddresses(db)).toEqual([{ slug: 'one', changed: new Date('2026-02-02') }])
+})
+
 test('any version can be restored and no text is lost on the way', async () => {
   await core.publish(db, id, '# One\n\nFirst')
   await core.publish(db, id, '# One\n\nSecond')

@@ -5,7 +5,7 @@ A personal blog and its private writing app in one pnpm monorepo. Readers visit 
 ## Folders
 
 - `packages/core`: Shared database schema, Drizzle queries, Markdown renderer, date helpers, and UI components (`@viegas/core`).
-- `apps/blog`: Public blog on Next.js with cached pages, an RSS feed at `/rss.xml`, a cache refresh endpoint, and lightweight visit tracking.
+- `apps/blog`: Public blog on Next.js with cached pages, an RSS feed at `/rss.xml`, a sitemap at `/sitemap.xml`, a cache refresh endpoint, and lightweight visit tracking.
 - `apps/manage`: Private management app for writing drafts, uploading images, restoring versions, publishing posts, adding projects, and viewing visits.
 
 ## Run locally

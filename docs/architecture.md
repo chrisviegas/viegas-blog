@@ -15,7 +15,7 @@ flowchart LR
 
 | Part | What it does |
 | --- | --- |
-| `apps/blog` | Home page, posts, RSS feed and the script that records visits. |
+| `apps/blog` | Home page, posts, RSS feed, sitemap and the script that records visits. |
 | `apps/manage` | Post list, editor, versions, projects and visits, behind one access code. |
 | `packages/core` | Database tables and queries, Markdown to HTML, and the styles both apps share. |
 
