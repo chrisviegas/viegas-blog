@@ -24,7 +24,7 @@ export default async function Page() {
     <main className="column">
       <h1 className="name">{NAME}</h1>
       <div className="intro words">
-        <p><em>I make software I use myself.</em> Right now that&apos;s Pila for my money and weld for Neovim.</p>
+        <p><em>AI Engineer doing stuff.</em></p>
       </div>
 
       {posts.length > 0 && (
