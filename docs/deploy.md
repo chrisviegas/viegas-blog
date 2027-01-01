@@ -15,8 +15,10 @@ The commands below use the Vercel CLI. Run `npx vercel login` once first.
 2. If the change adds a migration, apply it to production first, because the build reads the database:
 
    ```sh
-   npx vercel env run -e production --project viegas-blog -- pnpm db:migrate
+   npx vercel env run -e production --project viegas-blog -- sh -c 'DATABASE_URL="$POSTGRES_URL" pnpm db:migrate'
    ```
+
+   `vercel env run` prefers the values in your local `.env`, so a plain `pnpm db:migrate` here would update the database on your computer. `POSTGRES_URL` is the same production address, set by Neon. Keep it out of `.env`.
 
 3. Push to `main`. Vercel builds both projects and puts them online in about a minute. If a build fails, the version that is online stays.
 
